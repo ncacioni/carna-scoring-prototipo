@@ -36,6 +36,7 @@ model/                     # modelo serializado + dominios + metadata (métricas
 notebooks/
   01_eda.ipynb             # análisis exploratorio (T-008)
   02_model_training.ipynb  # encoding, split, entrenamiento, evaluación, SHAP, serialización (T-009 a T-012)
+  03_group_analysis.ipynb  # comportamiento del modelo por grupos de consultas (no reentrena)
 scripts/
   load_history.py          # carga de socios + histórico simulado en la base
   generate_equivalent_dataset.py  # genera un conjunto equivalente (no es el original)
@@ -123,7 +124,7 @@ XGBoost (`max_depth=2`, `n_estimators=100`, `learning_rate=0.1`, elegidos por va
 
 Matriz de confusión (filas = real, columnas = predicho): Rechazada → 59 / 43 · Aceptada → 9 / 134.
 
-Referencias: clasificador trivial (siempre "Aceptada") exactitud 0,584; regresión logística exactitud 0,788 / AUC 0,820. Las variables con mayor peso son la documentación aportada, el estado del plazo de prescripción y la jurisdicción, en línea con la lógica con la que se generó la simulación. Detalle completo en `notebooks/02_model_training.ipynb` y en la página *Desempeño del modelo* de la app.
+Referencias: clasificador trivial (siempre "Aceptada") exactitud 0,584; regresión logística exactitud 0,788 / AUC 0,820. Las variables con mayor peso son la documentación aportada, el estado del plazo de prescripción y la jurisdicción, en línea con los patrones observados en el conjunto simulado. Detalle completo en `notebooks/02_model_training.ipynb` y en la página *Desempeño del modelo* de la app.
 
 ## Seguridad
 

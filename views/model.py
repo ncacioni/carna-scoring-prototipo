@@ -19,8 +19,8 @@ n_test = tn + fp + fn + tp
 
 page_header("Desempeño del modelo", f"XGBoost {metadata['model_version']} · evaluado sobre {n_test} consultas "
             "que el modelo no vio durante el entrenamiento.", "monitoring")
-poc_banner("Métricas obtenidas sobre datos simulados: miden qué tan bien el modelo recupera los supuestos de la "
-           "simulación, no su desempeño sobre consultas reales del estudio.")
+poc_banner("Métricas obtenidas sobre datos simulados: miden qué tan bien el modelo recupera los patrones del "
+           "conjunto simulado, no su desempeño sobre consultas reales del estudio.")
 
 # ---------------------------------------------------------------- métricas en lenguaje llano
 explanations = {
@@ -99,8 +99,8 @@ with left, card("comparison"):
                  alt.Tooltip("valor:Q", title="Valor", format=".3f")],
     )
     show_chart(dots.properties(height=alt.Step(42)), width="stretch")
-    st.caption("XGBoost y la regresión logística rinden de forma muy similar sobre estos datos simulados (generados "
-               "con reglas simples); ambos superan ampliamente al clasificador trivial. XGBoost se eligió por los "
+    st.caption("XGBoost y la regresión logística rinden de forma muy similar sobre estos datos simulados, que "
+               "responden a reglas simples; ambos superan ampliamente al clasificador trivial. XGBoost se eligió por los "
                "criterios del Marco Teórico: relaciones no lineales sin especificarlas e integración con SHAP.")
 
 with right, card("importance"):
@@ -121,7 +121,7 @@ with right, card("importance"):
     )
     zero = importance.loc[importance["impacto"] == 0, "variable"].tolist()
     st.caption("La documentación y el plazo de prescripción explican la mayor parte de las decisiones, en línea con "
-               "la lógica con la que se generó la simulación." +
+               "los patrones observados en el conjunto simulado." +
                (f" Sin influencia: {', '.join(v.lower() for v in zero)}." if zero else ""))
 
 # ---------------------------------------------------------------- ficha técnica
@@ -137,4 +137,4 @@ with st.expander("Ficha técnica del entrenamiento", icon=":material/description
     c3.markdown(f"**Artefacto**  \n`{metadata['model_file']}`  \nSHA-256: `{metadata['model_sha256']}`  \n"
                 f"Entrenado el {metadata['trained_on']}  \n" +
                 " · ".join(f"{k} {v}" for k, v in metadata["versions"].items()))
-    st.caption("Detalle completo en notebooks/01_eda.ipynb y notebooks/02_model_training.ipynb.")
+    st.caption("Detalle completo en notebooks/01_eda.ipynb, 02_model_training.ipynb y 03_group_analysis.ipynb.")
