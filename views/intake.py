@@ -77,7 +77,8 @@ with form_col:
                                                  key=key("monto"))
 
     with card("sec_observaciones"):
-        section_title(4, "Observaciones", "Opcional. Texto libre: no se usa para calcular el puntaje.")
+        section_title(4, "Observaciones", "Opcional. No se usa para calcular el puntaje. "
+                      "No ingreses nombres, documentos ni datos de salud.")
         data["observaciones"] = st.text_area("Observaciones", key=key("observaciones"), height=90,
                                              label_visibility="collapsed",
                                              placeholder="Notas de quien registra la consulta...")

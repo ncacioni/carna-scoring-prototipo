@@ -74,7 +74,7 @@ pip install pytest
 python -m pytest tests -q
 ```
 
-Verifican los criterios de aceptación de HU-001 a HU-008 y el acceso por contraseña contra una base temporal (no modifican la base local).
+Verifican los principales criterios de aceptación de HU-001 a HU-008 y el ingreso con contraseña (HU-009) contra una base temporal (no modifican la base local).
 
 ## Origen de los datos y conjunto equivalente
 

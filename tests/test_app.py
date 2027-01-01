@@ -1,4 +1,4 @@
-"""Pruebas de los criterios de aceptación (HU-001 a HU-008) y de seguridad, con Streamlit AppTest.
+"""Pruebas de los principales criterios de aceptación (HU-001 a HU-009) y de seguridad, con Streamlit AppTest.
 
 Uso: python -m pytest tests -q
 Cada prueba corre contra una base SQLite temporal cargada con el histórico simulado; la base local no se toca.

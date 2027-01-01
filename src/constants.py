@@ -42,7 +42,9 @@ FORBIDDEN_COLUMNS = {"resultado_final_caso", "socio_evaluador", "motivo_rechazo"
 # Campos obligatorios del formulario de intake (HU-001).
 # estado_prescripcion y documentacion_aportada no tienen nulos en el histórico de entrenamiento: el modelo no
 # aprendió qué hacer si faltan (vacío en prescripción se lee como "Vencido" y en documentación como "Completa"),
-# por eso son obligatorios. jurisdiccion y monto_estimado siguen recomendados: su ausencia no distorsiona el puntaje.
+# por eso son obligatorios. jurisdiccion y monto_estimado siguen recomendados. Sin monto, el puntaje cambia
+# 2 puntos en promedio, aunque en casos aislados la diferencia es mayor. Sin jurisdicción, es casi igual al de CABA:
+# una consulta de otra jurisdicción puede quedar sobrevalorada. Antes de un uso real, ese campo debería ser obligatorio.
 REQUIRED_FIELDS = ["fecha_consulta", "canal_ingreso", "area_practica", "tipo_reclamo",
                    "estado_prescripcion", "documentacion_aportada"]
 
