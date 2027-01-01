@@ -1,7 +1,7 @@
 """Genera un conjunto de consultas EQUIVALENTE al simulado, con probabilidades explícitas y semilla fija.
 
 IMPORTANTE: este programa NO produjo data/Carna_Dataset_Simulado.xlsx, que es el archivo con el que se entrenó
-el modelo. Ese archivo se generó con una herramienta de IA generativa a partir de casos del estudio sin datos
+el modelo. Ese archivo se generó con ChatGPT a partir de casos del estudio sin datos
 personales, y no se conserva un programa que lo regenere. Este script se escribió después: toma las frecuencias
 y tasas OBSERVADAS en ese archivo y las usa como probabilidades para crear otro conjunto con el mismo
 comportamiento. No modifica ni reemplaza al original, ni interviene en la aplicación.

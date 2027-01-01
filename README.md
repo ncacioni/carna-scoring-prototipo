@@ -78,7 +78,7 @@ Verifican los principales criterios de aceptación de HU-001 a HU-008 y el ingre
 
 ## Origen de los datos y conjunto equivalente
 
-`Carna_Dataset_Simulado.xlsx` se generó con una herramienta de IA generativa, a partir de casos del estudio sin datos personales. No se conserva un programa que lo regenere.
+`Carna_Dataset_Simulado.xlsx` se generó con ChatGPT, a partir de casos del estudio sin datos personales. No se conserva un programa que lo regenere.
 
 Como complemento se escribió después un programa que toma las tasas observadas en ese archivo y genera otro conjunto con un comportamiento equivalente y semilla fija. No reemplaza al original, que es el que se usó para entrenar el modelo.
 
