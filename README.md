@@ -36,9 +36,13 @@ model/                     # modelo serializado + dominios + metadata (métricas
 notebooks/
   01_eda.ipynb             # análisis exploratorio (T-008)
   02_model_training.ipynb  # encoding, split, entrenamiento, evaluación, SHAP, serialización (T-009 a T-012)
-scripts/load_history.py    # carga de socios + histórico simulado en la base
+scripts/
+  load_history.py          # carga de socios + histórico simulado en la base
+  generate_equivalent_dataset.py  # genera un conjunto equivalente (no es el original)
 sql/schema.sql             # DDL PostgreSQL
-tests/test_app.py          # pruebas de los criterios de aceptación (Streamlit AppTest)
+tests/
+  test_app.py              # pruebas de los criterios de aceptación (Streamlit AppTest)
+  test_equivalent_dataset.py  # pruebas del generador del conjunto equivalente
 data/Carna_Dataset_Simulado.xlsx
 ```
 
@@ -70,6 +74,17 @@ python -m pytest tests -q
 ```
 
 Verifican los criterios de aceptación de HU-001 a HU-008 y el acceso por contraseña contra una base temporal (no modifican la base local).
+
+## Origen de los datos y conjunto equivalente
+
+`Carna_Dataset_Simulado.xlsx` se generó con una herramienta de IA generativa, a partir de casos del estudio sin datos personales. No se conserva un programa que lo regenere.
+
+Como complemento se escribió después un programa que toma las tasas observadas en ese archivo y genera otro conjunto con un comportamiento equivalente y semilla fija. No reemplaza al original, que es el que se usó para entrenar el modelo.
+
+```bash
+python -m scripts.generate_equivalent_dataset          # escribe data/Carna_Dataset_Equivalente.csv
+python -m scripts.generate_equivalent_dataset --check  # compara sus tasas con las del archivo original
+```
 
 ## Reentrenar el modelo (flujo offline)
 
